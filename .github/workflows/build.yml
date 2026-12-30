@@ -1,0 +1,14 @@
+name: build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - run: plutil -lint build/Hayami.app/Contents/Info.plist
+      - run: codesign --verify --strict build/Hayami.app
